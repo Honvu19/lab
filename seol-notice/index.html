@@ -10,6 +10,75 @@
 <meta property="og:description" content="쉬는 날만 고르면 안내 문구와 달력 그림이 나옵니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://honvu19.github.io/lab/seol-notice/">
+<meta property="og:site_name" content="작은 업무 도구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://honvu19.github.io/lab/seol-notice/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2월 6일부터 9일까지 휴무로 표시한 2027년 2월 달력 그림과 '설 연휴 휴무 안내문 만들기' 제목">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "2027 설 연휴 휴무 안내문 만들기",
+   "url": "https://honvu19.github.io/lab/seol-notice/",
+   "image": "https://honvu19.github.io/lab/seol-notice/og.png",
+   "description": "쉬는 날을 고르면 2027년 설 연휴 휴무 안내 문구와 달력 그림(PNG)을 만드는 웹 도구",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "자바스크립트가 켜진 브라우저",
+   "inLanguage": "ko",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "2027년 설 연휴는 언제인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "2월 6일(토)부터 2월 9일(화)까지 나흘입니다. 설날은 2월 7일 일요일입니다. 관공서 공휴일 기준이며 임시공휴일이 새로 정해지면 달라질 수 있습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "대체공휴일은 며칠인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "2월 9일 화요일입니다. 설날(2월 7일)이 일요일과 겹쳐서 연휴 바로 다음 날이 대체공휴일이 됩니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "쉬는 날이 연휴와 다르면 어떻게 하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "달력에서 날짜를 눌러 켜고 끄면 됩니다. 중간에 하루만 여는 경우처럼 쉬는 날이 끊겨 있어도 문구와 그림에 나누어 적힙니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "돈을 내거나 가입해야 하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "아니요. 무료이고 가입도 없습니다."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
@@ -27,22 +96,28 @@ textarea{min-height:250px;resize:vertical}
 input:focus-visible,textarea:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #1f5c4a;outline-offset:1px}
 .hint{font-size:14px;color:#5a554b;margin:6px 0 0}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.days span{text-align:center;font-size:13px;color:#5a554b}
-.days button{font:inherit;min-height:48px;padding:2px 0;border:1px solid #cfc8b9;border-radius:4px;background:#fff;color:#23211d;cursor:pointer;line-height:1.2}
-.days button small{display:block;font-size:11px}
+.days span{text-align:center;font-size:15px;color:#5a554b}
+.days button{font:inherit;min-height:52px;padding:2px 0;border:1px solid #cfc8b9;border-radius:4px;background:#fff;color:#23211d;cursor:pointer;line-height:1.2}
+.days button small{display:block;font-size:14px;white-space:nowrap}
 .days button.hol{color:#b3261e}
 .days button[aria-pressed=true]{background:#1f5c4a;border-color:#1f5c4a;color:#fff}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end}
 .act{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 28px}
 .act button{font:inherit;font-weight:700;min-height:46px;padding:8px 18px;border-radius:4px;border:1px solid #1f5c4a;background:#1f5c4a;color:#fff;cursor:pointer}
+.act button.sub{background:transparent;color:#1f5c4a;font-weight:400}
 canvas{width:100%;height:auto;display:block;border:1px solid #cfc8b9}
 #msg{min-height:26px;margin:0;font-weight:700;color:#1f5c4a}
 #warn{color:#9c2b1f;margin:0 0 10px;font-weight:700}
 .info{border-top:1px solid #cfc8b9;margin-top:28px;padding-top:24px}
 .info li{margin-bottom:6px}
+.info h2:not(:first-child){margin-top:28px}
+.info h3{font-size:16px;margin:16px 0 4px}
+.info p{margin:0 0 8px}
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.ex pre{margin:6px 0 0;padding:14px;font:15px/1.6 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:pre-wrap;background:#fff;border:1px solid #cfc8b9;border-radius:4px}
 footer{padding-top:20px;padding-bottom:40px;font-size:14px;color:#5a554b}
 a{color:#1f5c4a}
-@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr);gap:8px}h1{font-size:25px}header{padding-top:24px}}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr);gap:8px}.ex{grid-template-columns:minmax(0,1fr);gap:4px}h1{font-size:25px}header{padding-top:24px}}
 </style>
 </head>
 <body>
@@ -68,28 +143,76 @@ a{color:#1f5c4a}
 <section aria-label="결과">
 <p id="warn" role="alert"></p>
 <h2><label for="out">안내 문구</label></h2>
-<textarea id="out" spellcheck="false"></textarea>
+<textarea id="out" spellcheck="false">[설 연휴 휴무 안내]
+
+안녕하세요.
+설 연휴를 맞아 아래와 같이 쉽니다.
+
+휴무: 2월 6일(토) ~ 2월 9일(화)
+영업 시작: 2월 10일(수)
+
+가족과 함께 따뜻한 설 보내세요. 감사합니다.</textarea>
 <p class="hint">여기서 바로 고쳐도 됩니다. 날짜나 가게 이름을 바꾸면 다시 만들어집니다.</p>
 <div class="act"><button type="button" id="copy">문구 복사</button></div>
 <h2>달력 그림</h2>
 <canvas id="cv" width="1080" height="1080" role="img" aria-label="휴무일을 표시한 2027년 2월 달력"></canvas>
-<div class="act"><button type="button" id="save">그림 저장 (PNG)</button></div>
+<div class="act"><button type="button" id="save">그림 저장 (PNG)</button><button type="button" id="link" class="sub">이 도구 링크 공유</button></div>
 <p id="msg" role="status"></p>
 </section>
 </div>
 <section class="info">
+<h2>휴무 안내문 예시</h2>
+<p>이 도구로 만든 문구입니다. 가게 이름과 발송일은 예시이니 위에서 바꿔 쓰세요.</p>
+<div class="ex">
+<div><h3>매장용</h3><pre id="ex-shop">[설 연휴 휴무 안내]
+
+안녕하세요. 예시분식입니다.
+설 연휴를 맞아 아래와 같이 쉽니다.
+
+휴무: 2월 6일(토) ~ 2월 9일(화)
+영업 시작: 2월 10일(수)
+
+가족과 함께 따뜻한 설 보내세요. 감사합니다.</pre></div>
+<div><h3>온라인 쇼핑몰용</h3><pre id="ex-online">[설 연휴 휴무 및 배송 안내]
+
+안녕하세요. 예시상점입니다.
+설 연휴를 맞아 아래와 같이 쉽니다.
+
+휴무: 2월 6일(토) ~ 2월 9일(화)
+업무 시작: 2월 10일(수)
+연휴 전 마지막 발송: 2월 4일(목)
+발송 다시 시작: 2월 10일(수)
+
+연휴 전후에는 주문이 몰려 배송이 늦어질 수 있습니다.
+휴무 중 남겨 주신 문의는 2월 10일(수)부터 차례로 답변드리겠습니다.
+
+가족과 함께 따뜻한 설 보내세요. 감사합니다.</pre></div>
+<div><h3>문자용</h3><pre id="ex-sms">[예시미용실] 설 연휴 휴무 안내
+휴무: 2월 6일(토) ~ 2월 9일(화)
+영업 시작: 2월 10일(수)
+새해 복 많이 받으세요.</pre></div>
+</div>
 <h2>안내문에 꼭 넣을 것</h2>
 <ul>
 <li>쉬는 날의 시작과 끝, 그리고 다시 여는 날짜와 요일</li>
 <li>온라인 판매라면 연휴 전 마지막 발송일과 발송을 다시 시작하는 날</li>
 <li>연휴 중 문의에 언제 답하는지</li>
 </ul>
-<h2>2027년 설 연휴 날짜</h2>
-<p>2월 6일(토)부터 2월 9일(화)까지 나흘입니다. 설날(2월 7일)이 일요일과 겹쳐 2월 9일이 대체공휴일입니다. 관공서 공휴일 기준이며 임시공휴일이 새로 정해지면 달라질 수 있습니다.</p>
+<h2>자주 묻는 것</h2>
+<div id="faq">
+<h3>2027년 설 연휴는 언제인가요?</h3>
+<p>2월 6일(토)부터 2월 9일(화)까지 나흘입니다. 설날은 2월 7일 일요일입니다. 관공서 공휴일 기준이며 임시공휴일이 새로 정해지면 달라질 수 있습니다.</p>
+<h3>대체공휴일은 며칠인가요?</h3>
+<p>2월 9일 화요일입니다. 설날(2월 7일)이 일요일과 겹쳐서 연휴 바로 다음 날이 대체공휴일이 됩니다.</p>
+<h3>쉬는 날이 연휴와 다르면 어떻게 하나요?</h3>
+<p>달력에서 날짜를 눌러 켜고 끄면 됩니다. 중간에 하루만 여는 경우처럼 쉬는 날이 끊겨 있어도 문구와 그림에 나누어 적힙니다.</p>
+<h3>돈을 내거나 가입해야 하나요?</h3>
+<p>아니요. 무료이고 가입도 없습니다.</p>
+</div>
 </section>
 </main>
 <footer>
-<p>입력한 가게 이름과 문구는 이 화면 안에서만 쓰이고 어디로도 보내지 않습니다. 방문·복사·저장 횟수만 외부 숫자 세기 서비스(<a href="https://abacus.jasoncameron.dev/" rel="noopener">Abacus</a>)로 셉니다.</p>
+<p>입력한 가게 이름과 문구는 이 화면 안에서만 쓰입니다. 직접 복사하거나 공유하기 전에는 어디로도 보내지 않습니다. 방문, 문구 복사, 그림 저장·공유 횟수만 외부 숫자 세기 서비스(<a href="https://abacus.jasoncameron.dev/" rel="noopener">Abacus</a>)로 셉니다.</p>
 </footer>
 <script>
 (function(){
@@ -131,16 +254,21 @@ if(n){fit(c,n,920,38,'400');c.fillText(n,80,110)}
 c.font='700 76px '+F;c.fillText('설 연휴 휴무 안내',76,200);c.textAlign='right';c.font='700 44px '+F;c.fillStyle='#1f5c4a';c.fillText('2월',1000,200);
 var x0=80,cw=920/7,y0=300;
 c.textAlign='center';
-for(var i=0;i<7;i++){c.font='400 28px '+F;c.fillStyle=i===0?'#b3261e':'#5a554b';c.fillText(W[i],x0+cw*(i+.5),y0)}
+for(var i=0;i<7;i++){c.font='400 34px '+F;c.fillStyle=i===0?'#b3261e':'#5a554b';c.fillText(W[i],x0+cw*(i+.5),y0)}
 var s=dow(2,1);
 for(var d=1;d<=28;d++){var p=s+d-1,cx=x0+cw*(p%7+.5),cy=y0+72+Math.floor(p/7)*112,on=!!off[d];
 if(on){c.fillStyle='#1f5c4a';c.fillRect(cx-cw/2+4,cy-46,cw-8,100)}
-c.fillStyle=on?'#fff':(p%7===0||HOL[d]?'#b3261e':'#23211d');c.font=(on?'700':'400')+' 40px '+F;c.fillText(d,cx,cy+(on||HOL[d]?2:12));
-if(on||HOL[d]){c.font='400 23px '+F;c.fillText(on?'휴무':HOL[d],cx,cy+37)}}
+c.fillStyle=on?'#fff':(p%7===0||HOL[d]?'#b3261e':'#23211d');c.font=(on?'700':'400')+' 42px '+F;c.fillText(d,cx,cy+(on||HOL[d]?-3:14));
+if(on||HOL[d]){c.font='400 33px '+F;c.fillText(on?'휴무':HOL[d],cx,cy+39)}}
 c.textAlign='left';c.fillStyle='#23211d';
 if(l.length){var r=runs(l),a='휴무  '+span(r),b=($('kind').value==='online'?'업무 시작  ':'영업 시작  ')+open(r);
 fit(c,a,920,38,'700');c.fillText(a,80,955);fit(c,b,920,38,'700');c.fillText(b,80,1015)}
 }
+var png=null,seq=0,timer=0,busy=0;
+function phone(){return !!(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&navigator.share&&navigator.canShare)}
+function make(cb){var n=seq;$('cv').toBlob(function(b){if(n===seq)png=b;cb(b)},'image/png')}
+// 휴대폰 공유 창은 누른 직후에만 열리므로 그림을 미리 만들어 둔다
+function prep(){seq++;png=null;clearTimeout(timer);if(phone())timer=setTimeout(function(){make(function(){})},200)}
 function render(){
 var r=$('re').value,la=$('last').value,l=list(),w='';
 $('ship').hidden=$('kind').value!=='online';
@@ -148,7 +276,7 @@ if(!l.length)w='쉬는 날을 하루 이상 골라 주세요.';
 else if($('kind').value==='online'){
 if(la&&r&&r<=la)w='발송 다시 시작일이 마지막 발송일보다 빠르거나 같습니다.';
 else if([la,r].some(function(v){return v&&v.slice(0,7)==='2027-02'&&off[+v.slice(8)]}))w='발송일이 쉬는 날과 겹칩니다.'}
-$('warn').textContent=w;$('out').value=text();$('copy').disabled=$('save').disabled=!l.length;draw()}
+$('warn').textContent=w;$('out').value=text();$('copy').disabled=$('save').disabled=!l.length;draw();prep()}
 var box=$('days');
 W.forEach(function(w){var s=document.createElement('span');s.textContent=w;box.appendChild(s)});
 for(var i=0;i<dow(2,1);i++)box.appendChild(document.createElement('i'));
@@ -160,9 +288,24 @@ b.onclick=function(){if(off[d])delete off[d];else off[d]=1;b.setAttribute('aria-
 $('copy').onclick=function(){var t=$('out');function ok(){$('msg').textContent='문구를 복사했습니다.';count('copy')}
 function old(){t.focus();t.select();var y=false;try{y=document.execCommand('copy')}catch(e){}if(y)ok();else $('msg').textContent='복사하지 못했습니다. 문구를 길게 눌러 복사해 주세요.'}
 if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t.value).then(ok,old);else old()};
-$('save').onclick=function(){$('cv').toBlob(function(b){if(!b){$('msg').textContent='그림을 만들지 못했습니다.';return}
-var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='설연휴_휴무안내_2027.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);
-$('msg').textContent='그림을 저장했습니다.';count('save')},'image/png')};
+function say(t){$('msg').textContent=t}
+var FN='설연휴_휴무안내_2027.png',URL0='https://honvu19.github.io/lab/seol-notice/';
+function down(b,t){var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=FN;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);say(t);count('save')}
+function send(b){
+if(!b){say('그림을 만들지 못했습니다.');return}
+if(!phone())return down(b,'그림을 저장했습니다.');
+function fall(){down(b,'그림 내려받기를 시작했습니다. 파일이 보이지 않으면 크롬이나 사파리에서 이 페이지를 열어 다시 저장해 주세요.')}
+var d,p;try{d={files:[new File([b],FN,{type:'image/png'})]};if(!navigator.canShare(d))return fall();p=navigator.share(d)}catch(e){return fall()}
+var t=busy=Date.now();
+p.then(function(){say('선택한 앱으로 그림을 넘겼습니다.');count('save')},function(e){if(e&&e.name==='AbortError')say('');else fall()}).then(function(){if(busy===t)busy=0})}
+$('save').onclick=function(){if(Date.now()-busy<1000)return;say('');if(png)send(png);else make(send)};
+$('link').onclick=function(){say('');
+function no(){say('링크를 복사하지 못했습니다. 주소: '+URL0)}
+function cp(){if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(URL0).then(function(){say('링크를 복사했습니다.')},no);else no()}
+if(!navigator.share)return cp();
+var p;try{p=navigator.share({title:document.title,url:URL0})}catch(e){return cp()}
+p.then(function(){say('선택한 앱으로 링크를 넘겼습니다.')},function(e){if(!e||e.name!=='AbortError')cp()})};
+if(phone())$('save').textContent='그림 보내기·저장 (PNG)';
 render();count('view');
 })();
 </script>
